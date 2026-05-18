@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef } from "react";
+import { useRef, useEffect } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { CinematicReveal } from "@/components/CinematicReveal";
 
@@ -13,7 +13,7 @@ const PROJECTS = {
     year: "2024",
     category: "AUTOMOTIVE / LUXURY",
     clientType: "Premium Car Rental Business",
-    brief: "Aaryan Car Rentals approached us to build Gujarat's premier executive transport web front. The system features modern fleet category management, direct WhatsApp booking pipelines, and luxury graphic interfaces.",
+    brief: "I built a premium web presence for a Gujarat-based executive car rental service. The project required multi-page architecture, a cinematic dark luxury aesthetic, WhatsApp booking integration, and a fleet showcase system designed to attract high-value corporate clients.",
     industry: "Automotive",
     deliverable: "Full Website + Booking System",
     outcome: "Cinematic premium presence with multi-page architecture",
@@ -25,6 +25,8 @@ const PROJECTS = {
     url: "https://aaryancarrentals.vercel.app/",
     next: "noir-cafe",
     nextName: "Noir Cafe",
+    challengeTitle: "THE BRIEF",
+    challengeText: "The business needed a digital presence that matched the premium quality of its service. The goal was clear: build a website that makes luxury car rental feel like the only logical choice for corporate and high-value personal clients.",
     features: [
       { title: "Multi-Page Architecture", desc: "Full site with dedicated pages for fleet, services, gallery, contact, and service subcategories." },
       { title: "Premium Visual Identity", desc: "Dark luxury atmosphere with cinematic typography, premium imagery, and automotive-grade visual pacing." },
@@ -37,7 +39,7 @@ const PROJECTS = {
     year: "2024",
     category: "HOSPITALITY / BRANDING",
     clientType: "Local Cafe Business",
-    brief: "A complete digital transformation for Noir & Brew in Vadodara. The website translates their physical cozy cafe experience into a cohesive digital brand language that feels warm and premium.",
+    brief: "I crafted a complete digital brand experience for Noir & Brew, translating their physical cozy cafe vibes into a cohesive, high-end digital language that feels warm and premium.",
     industry: "Hospitality",
     deliverable: "Full Brand Website",
     outcome: "Warm premium digital presence",
@@ -49,8 +51,10 @@ const PROJECTS = {
     url: "https://noircafe-opal.vercel.app/",
     next: "visual-identity",
     nextName: "Visual Identity",
+    challengeTitle: "THE CHALLENGE",
+    challengeText: "The challenge was to capture the tactile and visual warmth of an artisan cafe on a digital screen. By utilizing rich typography, grainy glassmorphism overlays, and smooth transitions, I designed an interface that makes online visitors feel like they're sitting in the cafe itself.",
     features: [
-      { title: "Brand Identity Design", desc: "We translated their physical cafe experience into a cohesive digital brand language that feels grounded and premium." },
+      { title: "Brand Identity Design", desc: "I translated their physical cafe experience into a cohesive digital brand language that feels grounded and premium." },
       { title: "Menu + Visual Showcase", desc: "A highly visual, cinematic presentation of their offerings, prioritizing high-resolution imagery and elegant typography." },
       { title: "Mobile-First Experience", desc: "Optimized for on-the-go viewing, allowing customers to easily find locations, view menus, and make reservations." }
     ]
@@ -61,7 +65,7 @@ const PROJECTS = {
     year: "2024",
     category: "CREATIVE / PORTFOLIO",
     clientType: "Graphic Designer",
-    brief: "A minimalist, high-fashion inspired portfolio for a leading visual artist. The interface was designed to be completely invisible, allowing the work to take center stage.",
+    brief: "I developed a minimalist, high-fashion inspired portfolio website for a leading visual artist. The interface remains subtle and clean, letting the client's creative work take absolute center stage.",
     industry: "Creative Services",
     deliverable: "Personal Portfolio",
     outcome: "Creative brand presence",
@@ -73,6 +77,8 @@ const PROJECTS = {
     url: "https://graphicdesignerdev.netlify.app/",
     next: "catalpa-realty",
     nextName: "Catalpa Realty",
+    challengeTitle: "THE CHALLENGE",
+    challengeText: "A visual artist's portfolio needs to speak through its layout. The challenge was to balance rich aesthetic choices with raw structural minimalism, ensuring the site feels high-fashion while offering flawless performance.",
     features: [
       { title: "Personal Branding", desc: "Developed a stark, ultra-minimalist visual identity that frames the designer's work rather than competing with it." },
       { title: "Work Showcase System", desc: "A robust CMS-driven gallery that handles various media types with seamless, cinematic transitions between case studies." },
@@ -85,7 +91,7 @@ const PROJECTS = {
     year: "2024",
     category: "REAL ESTATE / LUXURY",
     clientType: "Premium Real Estate Brokerage",
-    brief: "Catalpa Realty approached us to craft a luxury WordPress-powered listing engine. The system integrates high-resolution immersive gallery slides, clean visual filters, and premium property cards designed to appeal to high-net-worth investors.",
+    brief: "I designed and built a luxury real estate portal for Catalpa Realty. The system integrates high-resolution immersive galleries, clean visual filters, and premium property showcase cards designed to appeal to high-net-worth investors.",
     industry: "Real Estate",
     deliverable: "WordPress Engine + Luxury Front",
     outcome: "Cinematic real estate portal with advanced property search dynamics",
@@ -97,6 +103,8 @@ const PROJECTS = {
     url: "/work/catalpa-realty/maintenance",
     next: "elite-drive",
     nextName: "Car Rentals",
+    challengeTitle: "THE CHALLENGE",
+    challengeText: "High-end real estate listings demand an immersive and expensive digital look. The objective was to design a clean, responsive layout that handles large image galleries efficiently while projecting premium brand values at first glance.",
     features: [
       { title: "WordPress Listing Engine", desc: "Fully integrated custom visual property filters with lightning-fast query sorting." },
       { title: "Luxury Branding Aesthetics", desc: "A gorgeous, stark black aesthetic with custom cards tailored to match elite property values." },
@@ -114,6 +122,11 @@ export default function ProjectCaseStudy({ params }: { params: { slug: string } 
     offset: ["start start", "end start"],
   });
   const yBg = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
+
+  // Dynamic SEO Title
+  useEffect(() => {
+    document.title = `${project.name} | Aaryan Soni`;
+  }, [project.name]);
 
   return (
     <div className="flex flex-col min-h-screen overflow-x-hidden bg-background">
@@ -192,10 +205,10 @@ export default function ProjectCaseStudy({ params }: { params: { slug: string } 
               <CinematicReveal delay={0.2}>
                 <div className="text-accent text-[11px] font-inter uppercase tracking-[0.2em] font-medium mb-6 flex items-center gap-4">
                   <span className="w-8 h-[1px] bg-accent/50" />
-                  THE CHALLENGE
+                  {project.challengeTitle}
                 </div>
                 <p className="font-inter font-light text-secondary text-[16px] leading-[1.75] max-w-[540px]">
-                  The existing digital presence failed to communicate the premium nature of the service. We needed to architect a solution that positioned the brand at the absolute top of their market, combining flawless aesthetics with high-performance conversion mechanics.
+                  {project.challengeText}
                 </p>
               </CinematicReveal>
             </div>

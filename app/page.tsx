@@ -2,19 +2,17 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef, useEffect } from "react";
+import { motion } from "framer-motion";
 import { CinematicReveal, CinematicTextReveal } from "@/components/CinematicReveal";
 import { Marquee } from "@/components/Marquee";
 
 export default function Home() {
   const heroRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-
-  const yDevice = useTransform(scrollYProgress, [0, 1], ["0%", "-50%"]);
+  
+  useEffect(() => {
+    document.title = "Aaryan Soni | Premium Web Designer for Luxury Brands";
+  }, []);
 
   return (
     <div className="flex flex-col overflow-x-hidden">
@@ -87,32 +85,29 @@ export default function Home() {
             </CinematicReveal>
           </div>
 
-          {/* Right Image */}
-          <div className="hidden lg:block w-[40%] absolute right-[5%] top-1/2 -translate-y-1/2 z-10">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(200,169,110,0.06)_0%,transparent_70%)] w-[600px] h-[600px] -left-20 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <motion.div 
-              style={{ y: yDevice }}
-              initial={{ x: 40, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              transition={{ duration: 0.9, delay: 1.1, ease: [0.16, 1, 0.3, 1] }}
-              className="relative w-full aspect-[4/3] rounded-[4px] overflow-hidden border border-[#1A1A1A] bg-[#0E0E0E] drop-shadow-[0_25px_50px_rgba(0,0,0,0.8)]"
+          {/* Right Decor (Monogram + Glow) */}
+          <div className="hidden lg:flex w-[40%] absolute right-[8%] top-1/2 -translate-y-1/2 z-0 justify-end items-center">
+            {/* Subtle gold radial glow behind the monogram */}
+            <div 
+              className="absolute w-[600px] h-[600px] pointer-events-none"
+              style={{
+                background: "radial-gradient(circle, rgba(200,169,110,0.06) 0%, transparent 70%)",
+                top: "50%",
+                left: "50%",
+                transform: "translate(-50%, -50%)"
+              }}
+            />
+            {/* Large decorative "AS" monogram */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 1.5, delay: 0.8 }}
+              className="font-cormorant font-light text-[400px] text-[#1A1A1A] select-none leading-none tracking-tighter"
+              style={{
+                fontFamily: "'Cormorant Garamond', serif"
+              }}
             >
-              {/* Browser Header Bar */}
-              <div className="h-8 bg-[#0A0A0A] border-b border-[#1A1A1A] flex items-center px-4 gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#242424] inline-block" />
-                <span className="w-2.5 h-2.5 rounded-full bg-[#242424] inline-block" />
-                <span className="w-2.5 h-2.5 rounded-full bg-[#242424] inline-block" />
-                <span className="ml-4 font-inter text-[10px] text-tertiary select-none">aaryancarrentals.app</span>
-              </div>
-              <div className="relative w-full h-[calc(100%-2rem)]">
-                <Image
-                  src="/projects/car-rentals/1.png"
-                  alt="Aaryan Car Rentals Live Website"
-                  fill
-                  className="object-cover object-top"
-                  priority
-                />
-              </div>
+              AS
             </motion.div>
           </div>
         </div>
@@ -178,7 +173,7 @@ export default function Home() {
                     <div className="flex items-center gap-3 mb-6">
                       <span className="font-inter text-[11px] text-accent">01</span>
                       <span className="w-4 h-[1px] bg-border-subtle" />
-                      <span className="font-inter text-[11px] text-tertiary uppercase tracking-[0.2em]">Automotive / LuxuryFront</span>
+                      <span className="font-inter text-[11px] text-tertiary uppercase tracking-[0.2em]">Automotive / Luxury</span>
                     </div>
                     <h3 className="font-cormorant text-[38px] md:text-[52px] text-primary mb-4 leading-none">
                       Car Rentals

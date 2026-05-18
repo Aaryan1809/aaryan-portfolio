@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CinematicReveal } from "@/components/CinematicReveal";
 
@@ -14,7 +14,7 @@ const PROJECTS = [
     num: "01",
     category: "Automotive",
     title: "Car Rentals",
-    description: "Premium car rental platform — Gujarat's premier executive transport web presence with direct WhatsApp pipelines.",
+    description: "Premium car rental platform — cinematic branding, fleet showcase, and conversion-focused booking experience.",
     image: "/projects/car-rentals/1.png",
     url: "https://aaryancarrentals.vercel.app/",
     status: "live"
@@ -24,7 +24,7 @@ const PROJECTS = [
     num: "02",
     category: "Hospitality",
     title: "Noir Cafe",
-    description: "Cozy artisan brand identity and web experience for Vadodara's premium cafe.",
+    description: "Modern brand identity and web experience for an artisan cafe concept.",
     image: "/projects/cafe/1.png",
     url: "https://noircafe-opal.vercel.app/",
     status: "live"
@@ -53,6 +53,11 @@ const PROJECTS = [
 
 export default function WorkPage() {
   const [activeFilter, setActiveFilter] = useState("All");
+
+  // Dynamic SEO Meta Title
+  useEffect(() => {
+    document.title = "Work | Aaryan Soni — Premium Web Designer";
+  }, []);
 
   const filteredProjects = PROJECTS.filter(project => 
     activeFilter === "All" ? true : project.category === activeFilter

@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 
 export async function POST(request: Request) {
   try {
-    const { name, company, email, projectType, message } = await request.json();
+    const { name, company, email, projectType, budgetRange, message } = await request.json();
     
     const resendApiKey = process.env.RESEND_API_KEY;
     const web3formsKey = process.env.WEB3FORMS_ACCESS_KEY;
@@ -29,7 +29,7 @@ export async function POST(request: Request) {
                   <td style="padding: 10px 0; font-size: 15px; color: #FFFFFF; border-bottom: 1px solid #141414;">${name}</td>
                 </tr>
                 <tr>
-                  <td style="padding: 10px 0; color: #8A8480; font-size: 14px; border-bottom: 1px solid #141414;"><strong>Company:</strong></td>
+                  <td style="padding: 10px 0; color: #8A8480; font-size: 14px; border-bottom: 1px solid #141414;"><strong>Business Name:</strong></td>
                   <td style="padding: 10px 0; font-size: 15px; color: #FFFFFF; border-bottom: 1px solid #141414;">${company || "Not Specified"}</td>
                 </tr>
                 <tr>
@@ -40,7 +40,10 @@ export async function POST(request: Request) {
                   <td style="padding: 10px 0; color: #8A8480; font-size: 14px; border-bottom: 1px solid #141414;"><strong>Project Type:</strong></td>
                   <td style="padding: 10px 0; font-size: 15px; color: #FFFFFF; border-bottom: 1px solid #141414;">${projectType}</td>
                 </tr>
-
+                <tr>
+                  <td style="padding: 10px 0; color: #8A8480; font-size: 14px; border-bottom: 1px solid #141414;"><strong>Budget Range:</strong></td>
+                  <td style="padding: 10px 0; font-size: 15px; color: #C8A96E; border-bottom: 1px solid #141414;"><strong>${budgetRange || "Prefer to discuss"}</strong></td>
+                </tr>
               </table>
               
               <div style="margin-top: 30px;">
@@ -80,6 +83,7 @@ export async function POST(request: Request) {
           name: name,
           company: company,
           projectType: projectType,
+          budgetRange: budgetRange,
           message: message
         })
       });

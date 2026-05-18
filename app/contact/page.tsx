@@ -1,7 +1,7 @@
 "use client";
 
 import { CinematicReveal } from "@/components/CinematicReveal";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -9,12 +9,18 @@ export default function ContactPage() {
     company: "",
     email: "",
     projectType: "Business Website",
+    budgetRange: "Prefer to discuss",
     message: ""
   });
   
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+
+  // Dynamic SEO Meta Title
+  useEffect(() => {
+    document.title = "Start a Project | Aaryan Soni";
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -39,6 +45,7 @@ export default function ContactPage() {
           company: "",
           email: "",
           projectType: "Business Website",
+          budgetRange: "Prefer to discuss",
           message: ""
         });
       } else {
@@ -110,9 +117,8 @@ export default function ContactPage() {
 
                 {/* Socials */}
                 <div className="flex items-center gap-8 border-t border-[#1C1C1C] pt-8">
-                  <a href="#" target="_blank" rel="noopener noreferrer" className="font-inter text-[13px] text-[#8A8480] hover:text-accent transition-colors uppercase tracking-[0.05em]">LinkedIn</a>
-                  <a href="#" target="_blank" rel="noopener noreferrer" className="font-inter text-[13px] text-[#8A8480] hover:text-accent transition-colors uppercase tracking-[0.05em]">GitHub</a>
-                  <a href="#" target="_blank" rel="noopener noreferrer" className="font-inter text-[13px] text-[#8A8480] hover:text-accent transition-colors uppercase tracking-[0.05em]">Instagram</a>
+                  <a href="https://www.linkedin.com/in/aaryan-soni-2327feb/" target="_blank" rel="noopener noreferrer" className="font-inter text-[13px] text-[#8A8480] hover:text-accent transition-colors uppercase tracking-[0.05em]">LinkedIn</a>
+                  <a href="https://github.com/Aaryan1809" target="_blank" rel="noopener noreferrer" className="font-inter text-[13px] text-[#8A8480] hover:text-accent transition-colors uppercase tracking-[0.05em]">GitHub</a>
                 </div>
 
                 {/* Response Time */}
@@ -162,7 +168,7 @@ export default function ContactPage() {
                       />
                     </div>
                     <div className="flex flex-col gap-2 w-full">
-                      <label htmlFor="company" className="font-inter text-[13px] text-[#8A8480]">Company (Optional)</label>
+                      <label htmlFor="company" className="font-inter text-[13px] text-[#8A8480]">Business Name (Optional)</label>
                       <input 
                         type="text" 
                         id="company"
@@ -170,7 +176,7 @@ export default function ContactPage() {
                         value={formData.company}
                         onChange={handleChange}
                         className="w-full h-[52px] bg-[#141414] border border-[#242424] rounded-[2px] px-5 font-inter font-light text-[16px] text-primary placeholder:text-[#383430] focus:outline-none focus:border-accent focus:shadow-[0_0_0_3px_rgba(200,169,110,0.08)] transition-all"
-                        placeholder="Company Name"
+                        placeholder="Business Name"
                       />
                     </div>
                   </div>
@@ -189,21 +195,45 @@ export default function ContactPage() {
                     />
                   </div>
 
-                  <div className="flex flex-col gap-2">
-                    <label htmlFor="projectType" className="font-inter text-[13px] text-[#8A8480]">Project Type</label>
-                    <select 
-                      id="projectType"
-                      name="projectType"
-                      value={formData.projectType}
-                      onChange={handleChange}
-                      className="w-full h-[52px] bg-[#141414] border border-[#242424] rounded-[2px] px-5 font-inter font-light text-[16px] text-primary focus:outline-none focus:border-accent focus:shadow-[0_0_0_3px_rgba(200,169,110,0.08)] transition-all appearance-none"
-                    >
-                      <option value="Business Website">Business Website</option>
-                      <option value="Portfolio">Portfolio</option>
-                      <option value="Brand Site">Brand Site</option>
-                      <option value="Landing Page">Landing Page</option>
-                      <option value="Other">Other</option>
-                    </select>
+                  <div className="flex flex-col md:flex-row gap-6">
+                    <div className="flex flex-col gap-2 w-full">
+                      <label htmlFor="projectType" className="font-inter text-[13px] text-[#8A8480]">Project Type</label>
+                      <div className="relative">
+                        <select 
+                          id="projectType"
+                          name="projectType"
+                          value={formData.projectType}
+                          onChange={handleChange}
+                          className="w-full h-[52px] bg-[#141414] border border-[#242424] rounded-[2px] px-5 font-inter font-light text-[16px] text-primary focus:outline-none focus:border-accent focus:shadow-[0_0_0_3px_rgba(200,169,110,0.08)] transition-all appearance-none"
+                        >
+                          <option value="Business Website">Business Website</option>
+                          <option value="Portfolio">Portfolio</option>
+                          <option value="Brand Site">Brand Site</option>
+                          <option value="Landing Page">Landing Page</option>
+                          <option value="Other">Other</option>
+                        </select>
+                        <div className="absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none text-secondary text-[10px]">▼</div>
+                      </div>
+                    </div>
+                    <div className="flex flex-col gap-2 w-full">
+                      <label htmlFor="budgetRange" className="font-inter text-[13px] text-[#8A8480]">Budget Range</label>
+                      <div className="relative">
+                        <select 
+                          id="budgetRange"
+                          name="budgetRange"
+                          value={formData.budgetRange}
+                          onChange={handleChange}
+                          className="w-full h-[52px] bg-[#141414] border border-[#242424] rounded-[2px] px-5 font-inter font-light text-[16px] text-primary focus:outline-none focus:border-accent focus:shadow-[0_0_0_3px_rgba(200,169,110,0.08)] transition-all appearance-none"
+                        >
+                          <option value="Under $500">Under $500</option>
+                          <option value="$500 — $1,000">$500 — $1,000</option>
+                          <option value="$1,000 — $2,500">$1,000 — $2,500</option>
+                          <option value="$2,500+">$2,500+</option>
+                          <option value="Prefer to discuss">Prefer to discuss</option>
+                        </select>
+                        <div className="absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none text-secondary text-[10px]">▼</div>
+                      </div>
+                    </div>
                   </div>
 
                   <div className="flex flex-col gap-2">

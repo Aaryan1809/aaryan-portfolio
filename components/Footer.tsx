@@ -71,14 +71,11 @@ export default function Footer() {
           </div>
           
           <div className="flex items-center gap-6">
-            <a href="#" target="_blank" rel="noopener noreferrer" className="font-inter text-[12px] text-tertiary hover:text-accent transition-colors">
+            <a href="https://www.linkedin.com/in/aaryan-soni-2327feb/" target="_blank" rel="noopener noreferrer" className="font-inter text-[12px] text-tertiary hover:text-accent transition-colors">
               LinkedIn
             </a>
-            <a href="#" target="_blank" rel="noopener noreferrer" className="font-inter text-[12px] text-tertiary hover:text-accent transition-colors">
+            <a href="https://github.com/Aaryan1809" target="_blank" rel="noopener noreferrer" className="font-inter text-[12px] text-tertiary hover:text-accent transition-colors">
               GitHub
-            </a>
-            <a href="#" target="_blank" rel="noopener noreferrer" className="font-inter text-[12px] text-tertiary hover:text-accent transition-colors">
-              Instagram
             </a>
           </div>
         </div>
