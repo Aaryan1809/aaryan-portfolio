@@ -7,7 +7,36 @@ export async function POST(request: Request) {
     const resendApiKey = process.env.RESEND_API_KEY;
     const web3formsKey = process.env.WEB3FORMS_ACCESS_KEY;
     
-    // Scenario 1: Using Resend API (Direct HTTP Request, no extra npm installs needed)
+    // Scenario 1: Web3Forms (Primary, highly reliable for direct mailbox delivery without sandbox domain verification)
+    if (web3formsKey) {
+      const web3formsResponse = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify({
+          access_key: web3formsKey,
+          subject: `✨ New Inquiry: ${projectType} from ${name}`,
+          from_name: name,
+          email: email,
+          name: name,
+          company: company,
+          projectType: projectType,
+          budgetRange: budgetRange,
+          message: message
+        })
+      });
+      
+      const web3formsData = await web3formsResponse.json();
+      if (web3formsResponse.ok && web3formsData.success) {
+        return NextResponse.json({ success: true, method: "web3forms", data: web3formsData });
+      } else {
+        throw new Error(web3formsData.message || "Failed to submit form via Web3Forms");
+      }
+    }
+    
+    // Scenario 2: Resend API fallback (requires verified sender domain for public delivery)
     if (resendApiKey) {
       const resendResponse = await fetch("https://api.resend.com/emails", {
         method: "POST",
@@ -64,35 +93,6 @@ export async function POST(request: Request) {
         return NextResponse.json({ success: true, method: "resend", data: resendData });
       } else {
         throw new Error(resendData.message || "Failed to send email via Resend");
-      }
-    }
-    
-    // Scenario 2: Web3Forms fallback (server-side forward)
-    if (web3formsKey) {
-      const web3formsResponse = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json"
-        },
-        body: JSON.stringify({
-          access_key: web3formsKey,
-          subject: `✨ New Inquiry: ${projectType} from ${name}`,
-          from_name: name,
-          email: email,
-          name: name,
-          company: company,
-          projectType: projectType,
-          budgetRange: budgetRange,
-          message: message
-        })
-      });
-      
-      const web3formsData = await web3formsResponse.json();
-      if (web3formsResponse.ok && web3formsData.success) {
-        return NextResponse.json({ success: true, method: "web3forms", data: web3formsData });
-      } else {
-        throw new Error(web3formsData.message || "Failed to submit form via Web3Forms");
       }
     }
     
