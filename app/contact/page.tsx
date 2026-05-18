@@ -28,12 +28,23 @@ export default function ContactPage() {
     setErrorMsg("");
 
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          "Accept": "application/json"
         },
-        body: JSON.stringify(formData)
+        body: JSON.stringify({
+          access_key: "8b6fd07b-bd8e-4492-b512-cd2df42c8e73",
+          subject: `✨ New Portfolio Inquiry: ${formData.projectType} from ${formData.name}`,
+          from_name: formData.name,
+          email: formData.email,
+          name: formData.name,
+          company: formData.company || "Not Specified",
+          projectType: formData.projectType,
+          budgetRange: formData.budgetRange,
+          message: formData.message
+        })
       });
 
       const data = await response.json();
@@ -49,7 +60,7 @@ export default function ContactPage() {
           message: ""
         });
       } else {
-        setErrorMsg(data.error || "The mail server is currently offline. Please email me directly at heyaaryanbuilds@gmail.com.");
+        setErrorMsg(data.message || "The mail server is currently offline. Please email me directly at heyaaryanbuilds@gmail.com.");
       }
     } catch (err: unknown) {
       console.error("Mail submission error:", err);
